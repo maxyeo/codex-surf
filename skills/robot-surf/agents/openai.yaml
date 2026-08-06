@@ -1,0 +1,11 @@
+interface:
+  display_name: "Robot Surf"
+  short_description: "Deliver a Linear issue as a reviewed PR"
+  default_prompt: "Use $robot-surf to implement this Linear issue as a review-ready PR."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "linear"
+      description: "Linear MCP server for reading implementation issues"
+      transport: "streamable_http"
+      url: "https://mcp.linear.app/mcp"

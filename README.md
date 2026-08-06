@@ -1,229 +1,114 @@
+<p align="center">
+  <img width="160" height="160" alt="Codex Surf" src="app/assets/codex_surf.png" />
+</p>
 
-<img width="128" height="128" alt="claude_surf" src="https://github.com/user-attachments/assets/2bd0a8ad-6692-4ff7-b9ac-1f5ce13d2cc0" />
+# Codex Surf
 
-***
+Codex-native agents and skills for autonomous software development with Linear, GitHub, and isolated Git worktrees. The repository also includes an Electron dashboard for watching Surf-created worktrees and pull requests.
 
-[![GitHub stars](https://img.shields.io/github/stars/justinhe16/claude-surf?style=social)](https://github.com/justinhe16/claude-surf/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/justinhe16/claude-surf?style=social)](https://github.com/justinhe16/claude-surf/network/members)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![GitHub issues](https://img.shields.io/github/issues/justinhe16/claude-surf)](https://github.com/justinhe16/claude-surf/issues)
-[![GitHub last commit](https://img.shields.io/github/last-commit/justinhe16/claude-surf)](https://github.com/justinhe16/claude-surf/commits/main)
+This project is a Codex port of [justinhe16/claude-surf](https://github.com/justinhe16/claude-surf).
 
-Opinionated Claude Code agents, skills, and commands for autonomous software development integrating Claude's agentic features with Linear MCP + Git Worktrees.
-
-## Quick Start
-
-**CLI (Available Now):**
+## Quick start
 
 ```bash
-git clone git@github.com:justinhe16/claude-surf.git
-cd claude-surf
-claude
+git clone git@github.com:maxyeo/codex-surf.git
+cd codex-surf
+codex
 ```
 
-```
-/check-surf      # check what's missing
-/prep-surf       # install missing prerequisites
-/global-surf     # install agents + skills globally
-```
+From the Codex session:
 
-**Desktop App:**
-
-Visual dashboard for managing worktrees - [download latest release](https://github.com/justinhe16/claude-surf/releases)
-
-## Installation
-
-### Desktop App
-
-1. **Download** the latest release for your platform:
-   - **macOS**: Download `Claude-Surf-x.x.x-arm64-mac.zip` (Apple Silicon) or `-x64-mac.zip` (Intel)
-   - **Windows**: Download `Claude-Surf-Setup-x.x.x.exe`
-   - **Linux**: Download `Claude-Surf-x.x.x.AppImage` or `.deb`
-
-2. **Install**:
-
-   **macOS**:
-   ```bash
-   # Extract the zip file (double-click or use unzip)
-
-   # IMPORTANT: Remove quarantine attribute (required for unsigned apps)
-   xattr -cr ~/Downloads/"Claude Surf.app"
-
-   # Move to Applications folder
-   mv ~/Downloads/"Claude Surf.app" /Applications/
-
-   # Open the app
-   open /Applications/"Claude Surf.app"
-   ```
-
-   **Windows**:
-   - Run the `.exe` installer
-   - Follow the installation wizard
-
-   **Linux (AppImage)**:
-   ```bash
-   chmod +x Claude-Surf-*.AppImage
-   ./Claude-Surf-*.AppImage
-   ```
-
-   **Linux (Debian/Ubuntu)**:
-   ```bash
-   sudo dpkg -i claude-surf-app_*.deb
-   ```
-
-**Note**: The macOS app is currently unsigned. macOS will block it unless you remove the quarantine attribute with the `xattr` command shown above.
-
-## Usage
-
-| Skill | Description |
-|-------|-------------|
-| `/check-surf` | Check if gh, Linear MCP server, etc. are installed |
-| `/prep-surf` | Install missing prerequisites (gh, Linear MCP server, etc.) |
-| `/global-surf` | Copy all agents and skills to `~/.claude/` for global use |
-| `/solo-surf <branch> [terminal]` | Create git worktree + open new terminal with Claude |
-| `/robot-surf <ticket-id>` | Autonomous: Linear ticket → planned implementation → PR with code review |
-| `/robot-surf-prompt "task"` | Autonomous: Freeform task → planned implementation → PR with code review |
-
----
-
-## Agents & Skills
-
-### Agents
-
-Agents are specialized AI assistants that Claude can delegate work to. When you are under a `/solo-surf`, you can use any of these specific agents to help your work. 
-
-| Agent | What it does |
-|-------|--------------|
-| **orchestrator** | Coordinates multi-step tasks, spawns other agents, manages iteration loops |
-| **staff-engineer-planner** | Assesses task complexity, decides if planning is needed, surfaces architectural risks |
-| **software-engineer** | Implements features, runs tests, creates PRs, monitors CI, fixes failures |
-| **code-reviewer** | Reviews PRs for bugs, security issues, code quality; approves or requests changes |
-
-### Skills
-
-Skills are slash commands that teach Claude how to do specific workflows.
-
-| Skill | What it does |
-|-------|--------------|
-| **check-surf** | Checks for git, gh CLI, Linear MCP server, terminal apps |
-| **prep-surf** | Installs gh via Homebrew, configures Linear MCP server, handles auth |
-| **global-surf** | Copies agents + skills to ~/.claude/ for use in any project |
-| **solo-surf** | Creates git worktree, copies .env files, opens terminal with Claude |
-| **robot-surf** | Full automation: fetch Linear ticket → assess complexity → plan (if needed) → implement → PR → CI → code review → done |
-| **robot-surf-prompt** | Full automation from freeform prompt: assess complexity → plan (if needed) → implement → PR → CI → code review → done |
-
-### The Robot-Surf Loop
-
-```
-/robot-surf ENG-123  or  /robot-surf-prompt "task description"
-       │
-       ▼
-┌──────────────────────────────────────────────┐
-│  1. Fetch Linear ticket (or use prompt)      │
-│  2. Create git worktree + branch             │
-│  3. staff-engineer-planner assesses          │
-│     ├─ SIMPLE → skip to step 5               │
-│     └─ COMPLEX → continue to step 4          │
-│  4. Plan agent creates implementation plan   │
-│  5. software-engineer implements (with plan) │
-│  6. Create PR, wait for CI green             │
-│  7. code-reviewer reviews                    │
-│  8. If issues → back to step 5               │
-│  9. Repeat until approved (max 3x)           │
-│ 10. Report: "PR ready for review"            │
-└──────────────────────────────────────────────┘
+```text
+$check-surf
+$prep-surf
+$global-surf
 ```
 
----
+Codex discovers this checkout's skills through `.agents/skills`. `$global-surf` is only needed when you want the skills and custom agents available in every repository. Restart Codex after a global install.
 
-## Customization
+## Workflows
 
-Agents live in `.claude/agents/` (project) or `~/.claude/agents/` (global).
+| Skill | Purpose |
+|---|---|
+| `$check-surf` | Check Git, Codex, GitHub authentication, Linear MCP, worktrees, and terminal support. |
+| `$prep-surf` | Install missing prerequisites and configure Linear through OAuth. |
+| `$global-surf` | Install this source checkout's skills and custom agents for the current user. |
+| `$solo-surf <branch> [terminal]` | Create or reopen a feature worktree and launch a fresh Codex session. |
+| `$linear-surf "feature idea"` | Explore requirements and create implementation-ready Linear issues. |
+| `$robot-surf <issue-id>` | Implement one Linear issue and deliver a verified, reviewed PR. |
+| `$robot-surf-prompt "task"` | Deliver a verified, reviewed PR from a freeform task. |
+| `$robot-surf-fan <epic-or-ids>` | Run dependency-aware issue waves with bounded parallelism. |
 
-```markdown
----
-name: my-agent
-description: When to use this agent
-tools: Read, Edit, Write, Bash
-model: sonnet
----
+`$robot-surf-fan` creates review-ready PRs by default. Merging requires the explicit `--auto-merge` flag and a final confirmation of the resolved PR set.
 
-Your system prompt here...
+## Codex architecture
+
+```text
+codex-surf/
+├── AGENTS.md                    # Durable repository guidance
+├── .agents/skills -> ../skills # Repo skill discovery
+├── .codex/
+│   ├── config.toml              # Project agents + Linear MCP
+│   └── agents/                  # Custom planner/engineer/reviewer roles
+├── .codex-plugin/plugin.json    # Native plugin package manifest
+├── .mcp.json                    # Plugin-bundled Linear connection
+├── skills/                      # Reusable Codex Surf workflows
+└── app/                         # Electron worktree dashboard
 ```
 
----
+The workflow roles are:
 
-## Structure
+- `orchestrator`: coordinates implementation and independent review loops.
+- `staff-engineer-planner`: explores the codebase, assesses risk, and plans complex work.
+- `software-engineer`: implements and verifies changes in the assigned worktree.
+- `code-reviewer`: performs a read-only correctness and security review.
 
-```
-claude-surf/
-├── .claude/
-│   ├── agents/           # AI agents for delegated work
-│   │   ├── orchestrator.md
-│   │   ├── staff-engineer-planner.md
-│   │   ├── software-engineer.md
-│   │   └── code-reviewer.md
-│   └── skills/           # Slash commands
-│       ├── check-surf/
-│       ├── prep-surf/
-│       ├── global-surf/
-│       ├── solo-surf/
-│       ├── robot-surf/
-│       └── robot-surf-prompt/
-├── app/                  # Electron desktop app (WIP)
-│   ├── src/
-│   │   ├── main/         # Main process
-│   │   ├── renderer/     # UI
-│   │   └── shared/       # Shared code
-│   └── package.json
-└── README.md
+## Linear MCP
+
+Codex Surf uses Linear's OAuth-backed Streamable HTTP MCP endpoint. No API key belongs in this repository.
+
+```bash
+codex mcp add linear --url https://mcp.linear.app/mcp
+codex mcp login linear
 ```
 
-## Deployment and Releases
+The checked-in `.codex/config.toml` also declares the server for trusted-project use. Run `codex mcp list` or use `/mcp` in the Codex TUI to verify it.
 
-### Creating a Release
+## Desktop dashboard
 
-1. **Test locally**
-   ```bash
-   cd app
-   npm run dev     # Test the app works
-   npm run build   # (Optional) Test the build works locally
-   ```
+The dashboard scans `~/Projects` by default and shows Git state, open or merged PRs, and recent Codex Surf status.
 
-2. **Commit your changes**
-   ```bash
-   git add .
-   git commit -m "Your changes"
-   git push
-   ```
+```bash
+cd app
+npm install
+npm run dev
+```
 
-3. **Create and push a tag**
-   ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
+Verification without packaging:
 
-4. **GitHub Actions builds automatically**
-   - Builds for macOS, Windows, and Linux
-   - Creates GitHub Release
-   - Uploads installers (.dmg, .exe, .AppImage, .zip)
-   - Monitor progress at: https://github.com/justinhe16/claude-surf/actions
+```bash
+npm run typecheck
+npm run build:app
+```
 
-5. **(Optional) Write release notes**
-   - Go to https://github.com/justinhe16/claude-surf/releases
-   - Edit the release and add notes about what's new
+Production packages:
 
-### Build Outputs
+```bash
+npm run build:mac
+npm run build:win
+npm run build:linux
+```
 
-The GitHub Actions workflow produces:
-- **macOS**: `.dmg` installer and `.zip`
-- **Windows**: `.exe` installer and `.zip`
-- **Linux**: `.AppImage` and `.deb` package
+New workflows write `.codex-surf-meta.json` and `.codex-surf-status.json`. The dashboard also reads the legacy `.claude-surf-*.json` filenames so existing worktrees continue to appear after migration.
 
-## License
+## Install as a plugin
 
-MIT
+This checkout is packaged with a native `.codex-plugin/plugin.json`. For local source use, launch Codex in the repository and run `$global-surf`. For marketplace distribution, place this plugin folder in a Codex marketplace and install `codex-surf` from the Plugins Directory.
 
-## Author
+## Releases
 
-Justin He
+Pushing a `v*` tag runs the GitHub Actions release workflow for macOS, Windows, and Linux and uploads the generated installers to the repository release.
+
+## License and credit
+
+MIT. Original Claude Surf design and implementation by [Justin He](https://github.com/justinhe16); Codex port maintained by [Max Yeo](https://github.com/maxyeo).

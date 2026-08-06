@@ -1,0 +1,32 @@
+{
+  "name": "codex-surf",
+  "version": "1.0.5",
+  "description": "Codex-native agents and skills for autonomous development with Linear, GitHub, and Git worktrees.",
+  "author": {
+    "name": "Max Yeo",
+    "url": "https://github.com/maxyeo"
+  },
+  "homepage": "https://github.com/maxyeo/codex-surf",
+  "repository": "https://github.com/maxyeo/codex-surf",
+  "license": "MIT",
+  "keywords": ["codex", "git", "worktree", "linear", "github", "agents"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex Surf",
+    "shortDescription": "Autonomous Codex workflows for shipping code.",
+    "longDescription": "Plan work, create isolated Git worktrees, implement Linear tickets or prompts, monitor CI, and run focused code review with Codex custom agents.",
+    "developerName": "Max Yeo",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/maxyeo/codex-surf",
+    "defaultPrompt": [
+      "Use $check-surf to verify my setup.",
+      "Use $robot-surf to implement a Linear ticket.",
+      "Use $robot-surf-prompt to ship this task."
+    ],
+    "brandColor": "#0EA5E9",
+    "composerIcon": "./app/assets/codex_surf.png",
+    "logo": "./app/assets/codex_surf.png"
+  }
+}

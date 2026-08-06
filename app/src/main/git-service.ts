@@ -9,6 +9,27 @@ import type { WorktreeData, WorktreeStatus, OriginType, PRStatus, LiveStatus } f
 import { isGhAvailable, getPRForBranch } from './github-service';
 
 const execAsync = promisify(exec);
+const META_FILENAMES = ['.codex-surf-meta.json', '.claude-surf-meta.json'] as const;
+const STATUS_FILENAMES = ['.codex-surf-status.json', '.claude-surf-status.json'] as const;
+
+async function readFirstJson(
+  worktreePath: string,
+  filenames: readonly string[]
+): Promise<Record<string, unknown> | null> {
+  for (const filename of filenames) {
+    try {
+      const content = await fs.readFile(path.join(worktreePath, filename), 'utf-8');
+      return JSON.parse(content) as Record<string, unknown>;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code !== 'ENOENT') {
+        console.warn(`[git-service] Ignoring invalid ${filename} in ${worktreePath}:`, error);
+      }
+    }
+  }
+
+  return null;
+}
 
 /**
  * Scans directory for git worktrees
@@ -125,7 +146,7 @@ async function processWorktree(
   // Get worktree status (pass PR status for better detection)
   const status = await getWorktreeStatus(fullPath, branchName, prStatus);
 
-  // Detect live Claude Code status
+  // Detect live Codex status
   const liveStatusData = await detectLiveStatus(fullPath);
 
   // Get last modified time
@@ -147,54 +168,45 @@ async function processWorktree(
 
 /**
  * Detect if worktree was created by solo-surf or robot-surf
- * Checks for .claude-surf-meta.json file
+ * Prefers Codex Surf metadata and falls back to the legacy Claude Surf filename.
  */
 async function detectOriginType(worktreePath: string): Promise<OriginType> {
-  const metaPath = path.join(worktreePath, '.claude-surf-meta.json');
-
-  try {
-    const metaContent = await fs.readFile(metaPath, 'utf-8');
-    const meta = JSON.parse(metaContent);
-    return meta.origin === 'robot-surf' ? 'robot-surf' : 'solo-surf';
-  } catch {
-    // No metadata file, assume solo-surf
-    return 'solo-surf';
-  }
+  const meta = await readFirstJson(worktreePath, META_FILENAMES);
+  const origin = typeof meta?.origin === 'string' ? meta.origin : '';
+  return origin.startsWith('robot-surf') ? 'robot-surf' : 'solo-surf';
 }
 
 /**
- * Detect live Claude Code status in worktree
- * Checks for .claude-surf-status.json file
+ * Detect live Codex status in a worktree.
+ * Prefers Codex Surf status and falls back to the legacy Claude Surf filename.
  */
 async function detectLiveStatus(worktreePath: string): Promise<{
   status: LiveStatus;
   lastActive?: Date;
   statusMessage?: string;
 }> {
-  const statusPath = path.join(worktreePath, '.claude-surf-status.json');
+  const statusData = await readFirstJson(worktreePath, STATUS_FILENAMES);
 
-  try {
-    const statusContent = await fs.readFile(statusPath, 'utf-8');
-    const statusData = JSON.parse(statusContent);
-
+  if (statusData) {
     // Check if status file is recent (within last 5 minutes = active)
-    const lastActive = new Date(statusData.lastActive || statusData.timestamp);
+    const timestamp = statusData.lastActive ?? statusData.timestamp;
+    const lastActive = new Date(typeof timestamp === 'string' ? timestamp : 0);
     const now = new Date();
     const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000);
 
     const isActive = lastActive > fiveMinutesAgo && statusData.status === 'active';
+    const message = statusData.statusMessage ?? statusData.message;
 
     return {
       status: isActive ? 'active' : 'idle',
       lastActive,
-      statusMessage: statusData.statusMessage || statusData.message,
-    };
-  } catch {
-    // No status file
-    return {
-      status: 'unknown',
+      statusMessage: typeof message === 'string' ? message : undefined,
     };
   }
+
+  return {
+    status: 'unknown',
+  };
 }
 
 /**

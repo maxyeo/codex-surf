@@ -1,7 +1,7 @@
 {
-  "name": "claude-surf-app",
+  "name": "codex-surf-app",
   "version": "1.0.5",
-  "description": "Visual dashboard for managing Claude Surf worktrees",
+  "description": "Visual dashboard for managing Codex Surf worktrees",
   "main": "dist-electron/main/index.js",
   "scripts": {
     "dev": "concurrently \"vite\" \"npm run electron:dev\"",
@@ -10,23 +10,24 @@
     "build:mac": "tsc -p tsconfig.node.json && vite build && electron-builder --mac",
     "build:win": "tsc -p tsconfig.node.json && vite build && electron-builder --win",
     "build:linux": "tsc -p tsconfig.node.json && vite build && electron-builder --linux",
+    "build:app": "tsc -p tsconfig.node.json && vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "vite": "vite"
   },
   "keywords": [
-    "claude",
+    "codex",
     "git",
     "worktree",
     "dashboard",
     "electron"
   ],
   "author": {
-    "name": "Justin He",
-    "email": "justinhe16@gmail.com"
+    "name": "Max Yeo"
   },
-  "homepage": "https://github.com/justinhe16/claude-surf",
+  "homepage": "https://github.com/maxyeo/codex-surf",
   "repository": {
     "type": "git",
-    "url": "https://github.com/justinhe16/claude-surf.git"
+    "url": "https://github.com/maxyeo/codex-surf.git"
   },
   "license": "MIT",
   "dependencies": {
@@ -62,8 +63,8 @@
     "vite": "^5.0.0"
   },
   "build": {
-    "appId": "com.claudesurf.app",
-    "productName": "Claude Surf",
+    "appId": "com.codexsurf.app",
+    "productName": "Codex Surf",
     "files": [
       "dist-electron/**/*",
       "dist/**/*",
@@ -94,7 +95,7 @@
       ],
       "category": "Development",
       "icon": "assets/icon.png",
-      "maintainer": "Justin He <justinhe16@gmail.com>"
+      "maintainer": "Max Yeo"
     }
   }
 }

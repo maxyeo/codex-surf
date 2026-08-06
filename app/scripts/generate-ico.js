@@ -1,4 +1,4 @@
-const { generateIcons } = require('icon-gen');
+const generateIcon = require('icon-gen');
 const path = require('path');
 
 const options = {
@@ -6,14 +6,18 @@ const options = {
     name: 'icon',
     sizes: [16, 24, 32, 48, 64, 128, 256],
   },
+  icns: {
+    name: 'icon',
+    sizes: [16, 32, 64, 128, 256, 512, 1024],
+  },
 };
 
-const input = path.join(__dirname, '../assets/claude_surf.png');
+const input = path.join(__dirname, '../assets/codex_surf.png');
 const output = path.join(__dirname, '../assets');
 
-generateIcons(input, output, options)
+generateIcon(input, output, options)
   .then((results) => {
-    console.log('✓ Windows icon created: icon.ico');
+    console.log('✓ App icons created: icon.ico and icon.icns');
     console.log(results);
   })
   .catch((err) => {

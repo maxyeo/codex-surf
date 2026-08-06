@@ -1,0 +1,4 @@
+interface:
+  display_name: "Solo Surf"
+  short_description: "Open an isolated Codex worktree and session"
+  default_prompt: "Use $solo-surf to create a worktree for my feature branch."

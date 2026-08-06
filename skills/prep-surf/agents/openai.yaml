@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prep Surf"
+  short_description: "Install and configure Codex Surf prerequisites"
+  default_prompt: "Use $prep-surf to configure missing Codex Surf prerequisites."

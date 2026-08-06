@@ -1,0 +1,4 @@
+interface:
+  display_name: "Robot Surf Prompt"
+  short_description: "Deliver a freeform task as a reviewed PR"
+  default_prompt: "Use $robot-surf-prompt to deliver this task as a review-ready PR."

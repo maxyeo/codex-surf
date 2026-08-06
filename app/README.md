@@ -1,6 +1,6 @@
-# Claude Surf Desktop App
+# Codex Surf Desktop App
 
-A visual dashboard for managing Claude Surf worktrees, built with Electron, React, TypeScript, and shadcn/ui.
+A visual dashboard for managing Codex Surf worktrees, built with Electron, React, TypeScript, and shadcn/ui.
 
 ## Architecture Overview
 
@@ -59,7 +59,7 @@ Electron apps have two main processes:
 
 ### 1. Data Source: Your Local Filesystem
 
-The app scans your local `~/Projects` directory for worktrees created by Claude Surf:
+The app scans your local `~/Projects` directory for worktrees created by Codex Surf:
 
 ```bash
 ~/Projects/
@@ -81,7 +81,7 @@ const worktrees = directories.filter(d => d.includes('-'));
 
 // 3. For each worktree:
 //    - Run `git status --porcelain` to check for changes
-//    - Check for `.claude-surf-meta.json` to detect origin type
+//    - Check for `.codex-surf-meta.json` to detect origin type
 //    - Run `gh pr list` to find associated PRs
 //    - Determine status: dirty, merged, pr-out, or clean
 ```
@@ -306,9 +306,9 @@ npm run build:linux    # Linux .AppImage and .deb
 
 **App Preferences (Future):**
 - Stored in OS-specific locations:
-  - macOS: `~/Library/Application Support/Claude Surf/`
-  - Windows: `%APPDATA%/Claude Surf/`
-  - Linux: `~/.config/Claude Surf/`
+  - macOS: `~/Library/Application Support/Codex Surf/`
+  - Windows: `%APPDATA%/Codex Surf/`
+  - Linux: `~/.config/Codex Surf/`
 
 **No Database:**
 - Git repositories are the source of truth
@@ -398,7 +398,7 @@ git push origin justin/electron-base --tags
 **Network:**
 - ✅ Calls GitHub API via `gh CLI` (if installed)
 - ✅ Uses your existing GitHub authentication
-- ❌ Does NOT send data to Anthropic, Claude, or any other service
+- ❌ Does NOT send data to OpenAI, Codex, or any other service
 - ❌ Does NOT track analytics
 
 **Permissions:**
@@ -434,7 +434,7 @@ npm list electron
 npm rebuild
 
 # Clear Electron cache
-rm -rf ~/Library/Application\ Support/Claude\ Surf
+rm -rf ~/Library/Application\ Support/Codex\ Surf
 ```
 
 ### Worktrees Not Showing

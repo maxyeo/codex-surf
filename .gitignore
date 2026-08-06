@@ -1,5 +1,11 @@
-# MCP configuration (contains API keys)
-.mcp.json
+# Local MCP overrides may contain credentials; the checked-in .mcp.json uses OAuth.
+.mcp.local.json
+
+# Ephemeral Surf dashboard metadata
+.codex-surf-meta.json
+.codex-surf-status.json
+.claude-surf-meta.json
+.claude-surf-status.json
 
 # Node modules
 node_modules/

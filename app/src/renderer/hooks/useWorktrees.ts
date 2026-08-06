@@ -26,9 +26,9 @@ export function useWorktrees(scanDirectory?: string) {
     }
   };
 
-  const deleteWorktree = async (id: string) => {
+  const deleteWorktree = async (id: string, branchName: string, deleteBranch: boolean) => {
     try {
-      await window.electronAPI.worktrees.delete(id);
+      await window.electronAPI.worktrees.delete(id, branchName, deleteBranch);
       // Refresh list after deletion
       await fetchWorktrees();
     } catch (err) {

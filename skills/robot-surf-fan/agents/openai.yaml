@@ -1,0 +1,11 @@
+interface:
+  display_name: "Robot Surf Fan"
+  short_description: "Ship dependency-ordered Linear issue waves"
+  default_prompt: "Use $robot-surf-fan to plan and run this Linear epic in safe waves."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "linear"
+      description: "Linear MCP server for dependency-aware issue orchestration"
+      transport: "streamable_http"
+      url: "https://mcp.linear.app/mcp"

@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { ColorLegend } from './ColorLegend';
 import { Github, ExternalLink } from 'lucide-react';
-import claudeSurfLogo from '/claude_surf.png';
+
+const codexSurfLogo = './codex_surf.png';
 
 interface SidebarProps {
   filterText: string;
@@ -19,12 +19,12 @@ export function Sidebar({ filterText, onFilterChange, scanDirectory, onScanDirec
       {/* Logo */}
       <div className="flex flex-col items-center gap-4">
         <img
-          src={claudeSurfLogo}
-          alt="Claude Surf"
+          src={codexSurfLogo}
+          alt="Codex Surf"
           className="w-32 h-32 rounded-lg"
         />
         <h2 className="text-xl font-bold text-white text-center">
-          Claude Surf
+          Codex Surf
         </h2>
       </div>
 
@@ -92,31 +92,31 @@ export function Sidebar({ filterText, onFilterChange, scanDirectory, onScanDirec
         <div className="space-y-2 text-xs text-muted-foreground">
           <p>
             <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700">
-              /check-surf
+              $check-surf
             </kbd>{' '}
             Check prerequisites
           </p>
           <p>
             <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700">
-              /prep-surf
+              $prep-surf
             </kbd>{' '}
             Install prerequisites
           </p>
           <p>
             <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700">
-              /solo-surf
+              $solo-surf
             </kbd>{' '}
             Create manual worktree
           </p>
           <p>
             <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700">
-              /robot-surf
+              $robot-surf
             </kbd>{' '}
             Plan + implement ticket
           </p>
           <p>
             <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700">
-              /robot-surf-prompt
+              $robot-surf-prompt
             </kbd>{' '}
             Plan + implement from prompt
           </p>
@@ -127,13 +127,13 @@ export function Sidebar({ filterText, onFilterChange, scanDirectory, onScanDirec
 
       {/* GitHub Repo Link */}
       <a
-        href="https://github.com/justinhe16/claude-surf"
+        href="https://github.com/maxyeo/codex-surf"
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors"
       >
         <Github className="w-4 h-4" />
-        <span>Claude Surf GitHub Repo</span>
+        <span>Codex Surf GitHub Repo</span>
         <ExternalLink className="w-3 h-3 ml-auto" />
       </a>
 

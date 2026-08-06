@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Surf"
+  short_description: "Verify Codex Surf tools and authentication"
+  default_prompt: "Use $check-surf to verify my Codex Surf setup."

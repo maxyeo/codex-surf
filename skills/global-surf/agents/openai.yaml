@@ -1,0 +1,4 @@
+interface:
+  display_name: "Global Surf"
+  short_description: "Install this Codex Surf checkout for my user"
+  default_prompt: "Use $global-surf to install this checkout globally."
