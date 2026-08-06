@@ -20,6 +20,8 @@ Linear passes when a server named `linear` uses `https://mcp.linear.app/mcp`. If
 
 If `~/Projects` exists but is outside the session's writable roots, report **Approval required**, not a host-permission failure. `$solo-surf` can proceed after the user approves the scoped worktree write. Report **Fail** only when the directory is missing or host filesystem evidence independently shows it is unusable.
 
+If `gh auth status` cannot reach GitHub because the sandbox blocks network access, report **Could not verify — network approval required**. Offer a scoped read-only retry with network approval before calling the token invalid. Report **Fail** only when an authenticated network check establishes a credential problem.
+
 ## Output
 
 Return a compact table with component, status, detected version/configuration, and remediation. Then report readiness for:
