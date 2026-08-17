@@ -86,6 +86,34 @@ BRANCH_NAME="<ticket-id>-<slugified-title>"
 # Example: ENG-123 "Add user authentication" → "ENG-123-add-user-authentication"
 ```
 
+### Step 2b: Move the Ticket to In Progress
+
+Before doing any work, move the ticket into the team's started state so Linear reflects
+that an agent has picked it up.
+
+1. List the issue statuses for the ticket's team through the Linear MCP server.
+2. Pick the status whose type is `started` (usually named "In Progress"). If the team has
+   several started statuses, pick the one named "In Progress"; otherwise pick the first
+   started status in the team's ordering.
+3. Save the issue with that status.
+
+**Skip the update when:**
+- The ticket's current `statusType` is already `started` — nothing to do.
+- The ticket's current `statusType` is `completed` or `canceled` — report that the ticket
+  looks finished and confirm with the user before continuing.
+
+**If the status update fails** (no started status, permission error, MCP error), do NOT
+stop. Report:
+```
+Warning: Could not move <ticket-id> to In Progress (<reason>). Continuing with implementation.
+```
+and proceed to Step 3. The Linear status is bookkeeping; it must never block delivery.
+
+Report on success:
+```
+Linear: <ticket-id> → In Progress
+```
+
 ### Step 3: Create Git Worktree
 
 Execute the same logic as $solo-surf:
@@ -652,6 +680,7 @@ To clean up: git worktree remove <worktree-dir>
 | No ticket ID | "Error: Linear ticket ID is required..." |
 | Invalid ticket format | "Error: Invalid ticket format..." |
 | Ticket not fetchable | "Error: Could not fetch Linear ticket..." |
+| Status update to In Progress fails | "Warning: Could not move ... to In Progress..." (continue anyway) |
 | Not in a git repo | "Error: Not in a git repository..." |
 | Worktree creation fails | "Error: Could not create worktree..." |
 | Software-engineer fails | "Error: Implementation failed..." |
@@ -669,6 +698,8 @@ To clean up: git worktree remove <worktree-dir>
 - The skill creates the worktree but operates within it (slashes in branch names are converted to dashes)
 - Example: branch `ENG-123-feature/auth` → `~/Projects/myrepo-ENG-123-feature-auth`
 - All git operations happen on the feature branch, never on main
+- The ticket is moved to the team's started status ("In Progress") before implementation
+  begins; later transitions (In Review, Done) stay a human decision
 - Polling checks every 60 seconds for new human review comments
 - Agent automatically addresses REQUEST_CHANGES reviews by spawning software-engineer
 - Monitoring stops when PR is merged, closed, timeout (2h), or max iterations (10) reached
