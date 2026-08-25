@@ -38,6 +38,7 @@ Codex discovers this checkout's skills through `.agents/skills`. `$global-surf` 
 | `$robot-surf <issue-id>` | Implement one Linear issue and deliver a verified, reviewed PR. |
 | `$robot-surf-prompt "task"` | Deliver a verified, reviewed PR from a freeform task. |
 | `$robot-surf-fan <epic-or-ids>` | Run dependency-aware issue waves with bounded parallelism. |
+| `$surf-shower [issue-or-branch]` | Clean up after merged PRs: fast-forward the primary branch, remove worktrees, delete branches, move issues to Done. |
 
 `$robot-surf-fan` creates review-ready PRs by default. Merging requires the explicit `--auto-merge` flag and a final confirmation of the resolved PR set.
 
